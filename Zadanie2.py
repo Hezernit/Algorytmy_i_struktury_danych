@@ -1,27 +1,64 @@
-class BSTNode:
-    def __init__(self, key):
-        self.key = key
-        self.left = None
-        self.right = None
+class BST:
+    def __init__(this):
+        this.root = None
+
+    def add(this, key):
+        # jeśli drzewo jest puste
+        if this.root is None:
+            this.root = {
+                'key': key,
+                'left': None,
+                'right': None
+            }
+            return True
+
+        node = this.root
+
+        while True:
+            # klucz już istnieje
+            if key == node['key']:
+                return False
+
+            # idziemy w lewo
+            elif key < node['key']:
+                if node['left'] is None:
+                    node['left'] = {
+                        'key': key,
+                        'left': None,
+                        'right': None
+                    }
+                    return True
+                node = node['left']
+
+            # idziemy w prawo
+            else:
+                if node['right'] is None:
+                    node['right'] = {
+                        'key': key,
+                        'left': None,
+                        'right': None
+                    }
+                    return True
+                node = node['right']
+
+    def contains(this, key):
+        node = this.root
+        while node is not None:
+            if key == node['key']:
+                return True
+            elif key < node['key']:
+                node = node['left']
+            else:
+                node = node['right']
+        return False
 
 
-def bst_insert(root, key):
-    if root is None:
-        return BSTNode(key)
+tree = BST()
 
-    if key < root.key:
-        root.left = bst_insert(root.left, key)
-    elif key > root.key:
-        root.right = bst_insert(root.right, key)
+print(tree.add(10))  # True
+print(tree.add(5))   # True
+print(tree.add(15))  # True
+print(tree.add(10))  # False (duplikat)
 
-    return root
-
-
-# użycie
-root = None
-root = bst_insert(root, 10)
-root = bst_insert(root, 5)
-root = bst_insert(root, 15)
-root = bst_insert(root, 3)
-root = bst_insert(root, 7)
-
+print(tree.contains(15))  # True
+print(tree.contains(99))  # False

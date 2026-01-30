@@ -1,31 +1,38 @@
-class Node:
-    def __init__(self, value):
-        self.value = value
-        self.next = None
+class LinkedList:
+    def __init__(this):
+        this.first = None
 
-def addElement(head, value):
-    new_node = Node(value)
+    def AddFirst(this, data):
+        this.first = {
+            'data': data,
+            'next': this.first
+        }
 
-    if head is None:
-        return new_node
+    def RemoveFirst(this):
+        oldNode = this.first
+        if oldNode is None:
+            return None
+        this.first = oldNode['next']
+        return oldNode['data']
 
-    p = head # Zmienna pomocnicza p
-    while p.next is not None:
-        p = p.next
+    def AddLast(this, data):
+        newNode = {
+            'data': data,
+            'next': None
+        }
 
-    p.next = new_node
-    return head
+        # jeśli lista jest pusta
+        if this.first is None:
+            this.first = newNode
+            return
 
-# Dodawanie elementów
-head = None
-head = addElement(head, 1)
-head = addElement(head, 3)
-head = addElement(head, 2)
+        # przejście na koniec listy
+        p = this.first
+        while p['next'] is not None:
+            p = p['next']
+
+        # dopięcie nowego elementu
+        p['next'] = newNode
 
 
-# Wypisywanie danych z listy
-p = head
-while p is not None:
-    print(p.value, end=" -> ")
-    p = p.next
-print("None")
+
